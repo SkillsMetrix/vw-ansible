@@ -1,0 +1,6 @@
+- import_tasks: subtask.yaml
+
+- name: create a dir on target machine
+  apt:
+    name: apache2
+  when: install_apache_flag

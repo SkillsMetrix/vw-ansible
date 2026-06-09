@@ -1,0 +1,21 @@
+
+- hosts: all
+  gather_facts: yes
+  tasks:
+    - name: Create directory if Python is 3.12
+      file:
+        path: /opt/python312_dir
+        state: directory
+        mode: '0755'
+      when: ansible_python.version.major == 3 and ansible_python.version.minor == 12
+      register: dir_creation
+
+    - name: Print if directory was created
+      debug:
+        msg: "Directory {{ dir_creation.path }} was created"
+      when: dir_creation.changed
+
+    - name: Print if directory was skipped
+      debug:
+        msg: "Directory {{ dir_creation.path }} was NOT created (Python version != 3.12)"
+      when: dir_creation.changed == false

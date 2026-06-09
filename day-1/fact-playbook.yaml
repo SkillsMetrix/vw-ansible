@@ -1,0 +1,24 @@
+- hosts: dev
+  gather_facts: yes
+  tasks:
+    - name: Show custom runtime facts
+      debug:
+        var: ansible_local.runtime
+
+    - name: Check Java version
+      debug:
+        msg: "Java Version: {{ ansible_local.runtime.java_version }}"
+
+    - name: Check Python version
+      debug:
+        msg: "Python Version: {{ ansible_local.runtime.python_version }}"
+
+    - name: Conditional task based on Java version
+      debug:
+        msg: "This host has Java 11 installed"
+      when: ansible_local.runtime.java_version is search("11")
+
+    - name: Conditional task based on Python version
+      debug:
+        msg: "This host has Python 3.10 installed"
+      when: ansible_local.runtime.python_version is search("3.10")
